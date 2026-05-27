@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Countdown to October 1, 2026</title>
+  <style>
+    :root {
+      --navy: #062b49;
+      --teal: #008c8c;
+      --blue: #2563eb;
+      --purple: #7c3aed;
+      --green: #138a36;
+      --light: #f4fbfb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #dbeafe;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .countdown-banner {
+      width: 100%;
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 28px;
+      background: linear-gradient(135deg, #ffffff 0%, #eefafa 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(28px, 4vw, 54px);
+      line-height: 0.95;
+      letter-spacing: -1.5px;
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+
+    .title-block p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      font-style: italic;
+    }
+
+    .milestone-card {
+      min-width: 230px;
+      background: var(--card);
+      border: 2px solid #b7e4d7;
+      border-radius: 14px;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 140, 140, 0.14);
+    }
+
+    .milestone-card .header {
+      background: var(--teal);
+      color: white;
+      padding: 10px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .milestone-card .body {
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .milestone-card .date {
+      display: block;
+      margin-top: 10px;
+      color: var(--green);
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .hero {
+      background: radial-gradient(circle at 20% 20%, rgba(0, 140, 140, 0.5), transparent 30%),
+                  linear-gradient(135deg, #061b38 0%, #063b5c 55%, #006c70 100%);
+      border-radius: 22px;
+      padding: 34px 28px 30px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .hero::before {
+      width: 220px;
+      height: 220px;
+      right: -70px;
+      top: -90px;
+    }
+
+    .hero::after {
+      width: 180px;
+      height: 180px;
+      left: -80px;
+      bottom: -90px;
+    }
+
+    .hero-heading {
+      position: relative;
+      text-align: center;
+      margin-bottom: 28px;
+      z-index: 1;
+    }
+
+    .hero-heading .small {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .hero-heading .date-main {
+      display: block;
+      margin-top: 4px;
+      color: #3ee0d0;
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .tiles {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .tile {
+      background: rgba(255,255,255,0.96);
+      color: var(--navy);
+      border-radius: 16px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.18);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .number {
+      font-size: clamp(46px, 7vw, 88px);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -3px;
+    }
+
+    .label {
+      margin-top: 10px;
+      font-size: 17px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      text-align: center;
+    }
+
+    .tile:nth-child(1) .number { color: var(--teal); }
+    .tile:nth-child(2) .number { color: var(--blue); }
+    .tile:nth-child(3) .number { color: var(--purple); }
+
+    .note {
+      position: relative;
+      z-index: 1;
+      margin-top: 24px;
+      text-align: center;
+      font-size: 15px;
+      opacity: 0.95;
+    }
+
+    .holiday-note {
+      position: relative;
+      z-index: 1;
+      margin-top: 8px;
+      text-align: center;
+      font-size: 13px;
+      opacity: 0.85;
+    }
+
+    .bottom-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .benefit {
+      background: white;
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      min-height: 86px;
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #e6f7f6;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex: 0 0 auto;
+    }
+
+    .benefit strong {
+      display: block;
+      color: var(--teal);
+      font-size: 14px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .benefit span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    @media (max-width: 820px) {
+      .top-row { flex-direction: column; }
+      .milestone-card { width: 100%; }
+      .tiles { grid-template-columns: 1fr; }
+      .bottom-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .countdown-banner { padding: 16px; border-radius: 0; }
+      .bottom-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <section class="countdown-banner" aria-label="Countdown to SharePoint Online transition">
+    <div class="top-row">
+      <div class="title-block">
+        <h1>Countdown to<br />SharePoint Online</h1>
+        <p>Transitioning from Shared Drives to a smarter, more secure way to work.</p>
+      </div>
+
+      <div class="milestone-card">
+        <div class="header">Critical Milestone</div>
+        <div class="body">
+          Shared Drives become<br />Read-Only
+          <span class="date">October 1, 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-heading">
+        <span class="small">Time remaining until</span>
+        <span class="date-main">October 1, 2026</span>
+      </div>
+
+      <div class="tiles">
+        <div class="tile">
+          <div id="months" class="number">--</div>
+          <div class="label">Months</div>
+        </div>
+        <div class="tile">
+          <div id="weeks" class="number">--</div>
+          <div class="label">Weeks</div>
+        </div>
+        <div class="tile">
+          <div id="businessDays" class="number">--</div>
+          <div class="label">Business Days</div>
+        </div>
+      </div>
+
+      <div class="note" id="updatedText">Updated automatically every day using Ottawa/Eastern time.</div>
+      <div class="holiday-note">Business days exclude weekends and listed federal holidays before October 1, 2026.</div>
+    </div>
+
+    <div class="bottom-row">
+      <div class="benefit"><div class="icon">🔎</div><div><strong>Easy to find</strong><span>Information at your fingertips</span></div></div>
+      <div class="benefit"><div class="icon">🤝</div><div><strong>Better together</strong><span>Collaborate across teams</span></div></div>
+      <div class="benefit"><div class="icon">🛡️</div><div><strong>More secure</strong><span>Protect critical information</span></div></div>
+      <div class="benefit"><div class="icon">🚀</div><div><strong>Future ready</strong><span>Modern tools, better habits</span></div></div>
+    </div>
+  </section>
+
+  <script>
+    const targetDate = new Date("2026-10-01T00:00:00-04:00");
+
+    // Federal holidays between May 27 and October 1, 2026.
+    // Add/remove dates here if your team wants to include local or organization-specific days.
+    const federalHolidays = new Set([
+      "2026-07-01", // Canada Day
+      "2026-09-07", // Labour Day
+      "2026-09-30"  // National Day for Truth and Reconciliation
+    ]);
+
+    function startOfTodayEastern() {
+      const now = new Date();
+      const easternDateString = now.toLocaleDateString("en-CA", { timeZone: "America/Toronto" });
+      return new Date(`${easternDateString}T00:00:00-04:00`);
+    }
+
+    function formatDateKey(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function businessDaysBetween(start, end) {
+      let count = 0;
+      const d = new Date(start);
+      while (d < end) {
+        const day = d.getDay();
+        const key = formatDateKey(d);
+        if (day !== 0 && day !== 6 && !federalHolidays.has(key)) count++;
+        d.setDate(d.getDate() + 1);
+      }
+      return Math.max(0, count);
+    }
+
+    function monthsBetween(start, end) {
+      let months = (end.getFullYear() - start.getFullYear()) * 12;
+      months += end.getMonth() - start.getMonth();
+      if (end.getDate() < start.getDate()) months--;
+      return Math.max(0, months);
+    }
+
+    function updateCountdown() {
+      const today = startOfTodayEastern();
+      const msPerDay = 24 * 60 * 60 * 1000;
+      const calendarDays = Math.max(0, Math.ceil((targetDate - today) / msPerDay));
+      const weeks = Math.max(0, Math.floor(calendarDays / 7));
+      const businessDays = businessDaysBetween(today, targetDate);
+      const months = monthsBetween(today, targetDate);
+
+      document.getElementById("months").textContent = months;
+      document.getElementById("weeks").textContent = weeks;
+      document.getElementById("businessDays").textContent = businessDays;
+
+      const updated = new Date().toLocaleDateString("en-CA", {
+        timeZone: "America/Toronto",
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+      document.getElementById("updatedText").textContent = `Automatically updated daily · Ottawa/Eastern time · Last viewed: ${updated}`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 60 * 60 * 1000);
+  </script>
+</body>
+</html>
